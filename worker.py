@@ -252,7 +252,7 @@ class Manager:
         argv = ssh_args(p, self.socket(p)) + ['-M', '-NT', '-o', 'ControlPersist=no',
                 '-o', 'ExitOnForwardFailure=yes', '-R', '127.0.0.1:%s:127.0.0.1:%s' %
                 (p['remotePort'], p['localPort']), p['host']]
-        proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=log)
+        proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.handles[p['id']])
         self.processes[p['id']] = proc
         self.statuses[p['id']] = {'state': 'connecting', 'message': '正在连接', 'started': time.time()}
 
